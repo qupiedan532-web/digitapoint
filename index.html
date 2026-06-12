@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PowerGuard AI — All 14 Parishes</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#060d1a;--panel:#0c1526;--card:#101e33;--card2:#0f1d30;--border:rgba(99,179,237,0.10);--border2:rgba(99,179,237,0.18);--accent:#3b82f6;--accent2:#06b6d4;--warn:#f59e0b;--danger:#ef4444;--success:#10b981;--text:#e2e8f0;--muted:#5a7494;--muted2:#7a94b4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(59,130,246,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,0.035) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;z-index:0}
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(80px)}
+.orb1{width:400px;height:400px;background:rgba(59,130,246,0.08);top:-100px;left:-100px}
+.orb2{width:300px;height:300px;background:rgba(6,182,212,0.06);bottom:100px;right:-80px}
+.container{max-width:490px;margin:0 auto;padding:0 16px 100px;position:relative;z-index:1}
+
+/* NAV */
+.nav-tabs{display:flex;gap:4px;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:4px;margin-bottom:18px;position:sticky;top:8px;z-index:50;backdrop-filter:blur(16px)}
+.nav-tab{flex:1;padding:9px 4px;border:none;border-radius:10px;background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:10.5px;font-weight:600;cursor:pointer;transition:all .2s;letter-spacing:0.02em;text-align:center}
+.nav-tab.active{background:var(--accent);color:#fff;box-shadow:0 0 16px rgba(59,130,246,0.4)}
+.view{display:none}.view.active{display:block}
+
+/* HEADER */
+header{padding:24px 0 16px;text-align:center}
+.logo-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.25);border-radius:100px;padding:5px 14px 5px 8px;font-size:11px;font-weight:600;letter-spacing:0.06em;color:var(--accent2);margin-bottom:14px;animation:fadeDown .5s ease both}
+.dot-live{width:8px;height:8px;border-radius:50%;background:var(--success);box-shadow:0 0 8px var(--success);animation:pulse 2s infinite}
+h1{font-family:'Syne',sans-serif;font-size:clamp(24px,6.5vw,32px);font-weight:800;letter-spacing:-0.02em;line-height:1.1;background:linear-gradient(130deg,#e2e8f0 0%,#93c5fd 55%,#06b6d4 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:fadeDown .5s .08s ease both;opacity:0}
+.tagline{margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.6;padding:0 8px;animation:fadeDown .5s .16s ease both;opacity:0}
+
+/* ALERT */
+.alert-banner{margin:14px 0;background:linear-gradient(135deg,rgba(239,68,68,0.12),rgba(245,158,11,0.08));border:1px solid rgba(239,68,68,0.3);border-radius:14px;padding:13px 15px;display:flex;align-items:center;gap:12px;animation:fadeUp .5s .24s ease both;opacity:0}
+.alert-icon{font-size:22px;flex-shrink:0;animation:rockHurricane 3s ease-in-out infinite}
+.alert-text strong{font-family:'Syne',sans-serif;font-size:12.5px;color:#fca5a5;display:block}
+.alert-text span{font-size:11px;color:var(--muted)}
+.alert-dismiss{margin-left:auto;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.25);color:#fca5a5;border-radius:8px;padding:4px 10px;font-size:11px;cursor:pointer;flex-shrink:0;transition:all .2s}
+
+/* SECTION */
+.section-title{font-family:'Syne',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:0.13em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:15px;margin-bottom:12px;position:relative;overflow:hidden;transition:border-color .2s}
+.card:hover{border-color:var(--border2)}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(99,179,237,0.25),transparent)}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px 8px;text-align:center;cursor:pointer;transition:all .2s}
+.stat-card:hover{transform:translateY(-2px);border-color:var(--border2)}
+.stat-val{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;line-height:1}
+.stat-val.red{color:var(--danger)}.stat-val.yellow{color:var(--warn)}.stat-val.green{color:var(--success)}
+.stat-label{font-size:9.5px;color:var(--muted);margin-top:4px;line-height:1.3}
+.stat-trend{font-size:9px;margin-top:2px;font-family:'JetBrains Mono',monospace}
+
+/* MAP */
+.map-wrap{position:relative;background:#0b1623;border-radius:14px;overflow:hidden;height:260px;border:1px solid var(--border);cursor:crosshair}
+svg.map{width:100%;height:100%}
+.map-label{position:absolute;bottom:10px;left:12px;font-size:10px;color:var(--muted);background:rgba(6,13,26,0.85);padding:3px 8px;border-radius:6px;backdrop-filter:blur(4px)}
+.map-time{position:absolute;top:10px;right:12px;font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--accent2);background:rgba(6,13,26,0.85);padding:3px 8px;border-radius:6px;backdrop-filter:blur(4px)}
+.map-tooltip{position:absolute;background:rgba(6,13,26,0.95);border:1px solid var(--border2);border-radius:10px;padding:9px 12px;font-size:11px;pointer-events:none;opacity:0;transition:opacity .2s;min-width:150px;backdrop-filter:blur(8px);z-index:10}
+.map-tooltip.show{opacity:1}
+.map-legend{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted)}
+.legend-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+/* CHECK CYCLE */
+.check-banner{background:linear-gradient(135deg,rgba(6,182,212,0.1),rgba(59,130,246,0.08));border:1px solid rgba(6,182,212,0.25);border-radius:14px;padding:13px 15px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.check-icon{font-size:22px;flex-shrink:0}
+.check-info{flex:1}
+.check-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--accent2);margin-bottom:3px}
+.check-sub{font-size:11px;color:var(--muted);line-height:1.5}
+.check-ring{position:relative;width:48px;height:48px;flex-shrink:0}
+.ring-svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(99,179,237,0.12);stroke-width:4}
+.ring-fill{fill:none;stroke:var(--accent2);stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset 1s ease;stroke-dasharray:126}
+
+/* PARISH CHECK TABLE */
+.parish-check-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.parish-check-card{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;cursor:pointer;transition:all .2s;position:relative}
+.parish-check-card:hover{border-color:var(--border2);transform:translateY(-1px)}
+.parish-check-card.checked{border-color:rgba(16,185,129,0.35)}
+.parish-check-card.overdue{border-color:rgba(239,68,68,0.35)}
+.parish-check-card.due-soon{border-color:rgba(245,158,11,0.35)}
+.pcc-name{font-family:'Syne',sans-serif;font-size:11.5px;font-weight:700;margin-bottom:3px}
+.pcc-last{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--muted)}
+.pcc-status{position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%}
+.pcc-status.ok{background:var(--success);box-shadow:0 0 6px var(--success)}
+.pcc-status.warn{background:var(--warn);box-shadow:0 0 6px var(--warn)}
+.pcc-status.late{background:var(--danger);box-shadow:0 0 6px var(--danger);animation:pulse 1.5s infinite}
+.pcc-next{font-size:9.5px;color:var(--muted2);margin-top:2px}
+
+/* ZONE LIST */
+.zone-item{display:flex;align-items:center;gap:12px;padding:11px 6px;border-bottom:1px solid var(--border);cursor:pointer;transition:all .15s;border-radius:10px}
+.zone-item:last-child{border-bottom:none}
+.zone-item:hover{background:rgba(59,130,246,0.05);padding-left:10px}
+.zone-badge{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.zone-info{flex:1;min-width:0}
+.zone-name{font-family:'Syne',sans-serif;font-size:12.5px;font-weight:700}
+.zone-sub{font-size:10.5px;color:var(--muted);margin-top:2px}
+.zone-right{text-align:right;flex-shrink:0}
+.priority-chip{font-size:9.5px;font-weight:600;padding:3px 9px;border-radius:100px;display:inline-block;margin-bottom:3px}
+.p-critical{background:rgba(239,68,68,0.18);color:#fca5a5}
+.p-high{background:rgba(245,158,11,0.18);color:#fcd34d}
+.p-med{background:rgba(16,185,129,0.18);color:#6ee7b7}
+.p-monitor{background:rgba(59,130,246,0.18);color:#93c5fd}
+.eta{font-size:10.5px;color:var(--muted);font-family:'JetBrains Mono',monospace}
+
+/* AI SCAN */
+.zone-select{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:12px;padding:12px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;margin-bottom:12px;outline:none;appearance:none;transition:border-color .2s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a7494' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.zone-select:focus{border-color:var(--accent)}
+.btn-primary{width:100%;padding:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:13px;font-family:'Syne',sans-serif;font-size:13.5px;font-weight:700;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 0 28px rgba(59,130,246,0.3);transition:all .2s}
+.btn-primary:hover{box-shadow:0 0 40px rgba(59,130,246,0.5);transform:translateY(-1px)}
+.btn-primary:active{transform:scale(0.97)}
+.btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn-secondary{padding:9px 16px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.25);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:var(--accent2);cursor:pointer;transition:all .2s}
+.btn-secondary:hover{background:rgba(59,130,246,0.18)}
+
+/* AI RESULT */
+#ai-result{display:none;animation:fadeUp .4s ease}
+#ai-result.visible{display:block}
+.ai-result-card{background:linear-gradient(135deg,rgba(59,130,246,0.07),rgba(6,182,212,0.05));border:1px solid rgba(59,130,246,0.22);border-radius:16px;padding:15px;margin-top:12px}
+.ai-header{display:flex;align-items:center;gap:8px;font-family:'Syne',sans-serif;font-size:11.5px;font-weight:700;color:var(--accent2);margin-bottom:13px}
+.ai-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:9px;gap:12px}
+.ai-row-label{font-size:11.5px;color:var(--muted);flex-shrink:0}
+.ai-row-val{font-size:11.5px;font-weight:600;color:var(--text);text-align:right}
+.progress-wrap{height:6px;background:rgba(255,255,255,0.06);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.progress-bar{height:100%;border-radius:10px;transition:width 1.2s cubic-bezier(.22,1,.36,1);background:linear-gradient(90deg,#3b82f6,#06b6d4)}
+.action-box{margin-top:11px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.18);border-radius:11px;padding:11px 13px;font-size:11.5px;line-height:1.65;color:#a7f3d0}
+.scan-lines{position:relative;height:80px;overflow:hidden;border-radius:10px;background:rgba(59,130,246,0.04);border:1px solid rgba(59,130,246,0.1);margin:12px 0;display:none}
+.scan-lines.active{display:block}
+.scan-line{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);animation:scanDown 1.2s ease-in-out infinite}
+.scan-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent2);text-align:center;line-height:1.6}
+
+/* FOOD */
+.food-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.food-card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:12px;cursor:pointer;transition:all .2s}
+.food-card:hover{border-color:var(--border2);transform:translateY(-1px)}
+.food-card.expanded{grid-column:span 2;border-color:var(--border2)}
+.food-name{font-size:12px;font-weight:600;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.risk-bar-wrap{height:5px;background:rgba(255,255,255,0.05);border-radius:10px;overflow:hidden;margin-bottom:5px}
+.risk-bar{height:100%;border-radius:10px;transition:width 1s cubic-bezier(.22,1,.36,1)}
+.risk-text{font-size:10px;color:var(--muted)}
+.food-detail{display:none;margin-top:10px;font-size:11px;color:var(--muted2);line-height:1.6;border-top:1px solid var(--border);padding-top:10px}
+.food-card.expanded .food-detail{display:block}
+
+/* TEAMS */
+.team-item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}
+.team-item:last-child{border-bottom:none}
+.team-avatar{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#1a3a5c,#0d2540);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.team-name{font-size:12.5px;font-weight:600}
+.team-loc{font-size:10.5px;color:var(--muted);margin-top:2px}
+.team-status{margin-left:auto;font-size:9.5px;font-weight:600;padding:3px 9px;border-radius:100px;flex-shrink:0;cursor:pointer;transition:all .2s}
+.ts-active{background:rgba(16,185,129,0.18);color:#6ee7b7}
+.ts-enroute{background:rgba(245,158,11,0.18);color:#fcd34d}
+.ts-standby{background:rgba(100,116,139,0.18);color:#94a3b8}
+.team-expand{max-height:0;overflow:hidden;transition:max-height .3s ease;font-size:11px;color:var(--muted);line-height:1.6}
+.team-expand.open{max-height:120px;margin-top:8px}
+
+/* DRONES */
+.drone-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.drone-card{background:var(--card2);border:1px solid var(--border);border-radius:13px;padding:13px;position:relative;overflow:hidden}
+.drone-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 1.5s ease}
+.drone-card.active::after{transform:scaleX(1)}
+.drone-id{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:4px}
+.drone-status{font-size:12px;font-weight:600;margin-bottom:6px}
+.drone-battery{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted)}
+.battery-bar{flex:1;height:4px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden}
+.battery-fill{height:100%;border-radius:4px;transition:width .8s ease}
+
+/* WEATHER */
+.weather-card{background:linear-gradient(135deg,rgba(30,58,138,0.3),rgba(6,24,72,0.4));border:1px solid rgba(59,130,246,0.2);border-radius:16px;padding:15px;margin-bottom:12px}
+.weather-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.weather-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700}
+.weather-time{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted)}
+.weather-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.weather-stat{text-align:center}
+.weather-val{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--accent2)}
+.weather-unit{font-size:9.5px;color:var(--muted);margin-top:2px}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:20px}
+.timeline::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:1px;background:var(--border)}
+.tl-item{position:relative;margin-bottom:14px}
+.tl-item:last-child{margin-bottom:0}
+.tl-dot{position:absolute;left:-16px;top:3px;width:10px;height:10px;border-radius:50%;border:2px solid var(--bg)}
+.tl-time{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--muted);margin-bottom:2px}
+.tl-text{font-size:12px;line-height:1.5}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(6,13,26,0.8);backdrop-filter:blur(6px);z-index:200;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--panel);border:1px solid var(--border2);border-radius:24px 24px 0 0;padding:24px 20px 36px;width:100%;max-width:490px;transform:translateY(100%);transition:transform .3s cubic-bezier(.22,1,.36,1);max-height:85vh;overflow-y:auto}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal-handle{width:40px;height:4px;border-radius:2px;background:var(--border2);margin:0 auto 20px}
+.modal-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;margin-bottom:16px}
+.modal-close{position:absolute;top:16px;right:16px;background:rgba(255,255,255,0.06);border:none;color:var(--muted);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.modal-close:hover{background:rgba(255,255,255,0.12);color:var(--text)}
+
+/* TOAST */
+.toast-stack{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:6px;pointer-events:none;width:calc(100% - 32px);max-width:440px}
+.toast{background:var(--panel);border:1px solid var(--border2);border-radius:12px;padding:11px 15px;font-size:12px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,0.4);backdrop-filter:blur(12px);animation:toastIn .3s cubic-bezier(.22,1,.36,1) both;pointer-events:all}
+.toast.out{animation:toastOut .3s ease forwards}
+
+/* FILTERS */
+.controls-row{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.filter-chip{padding:6px 12px;border-radius:100px;font-size:10.5px;font-weight:600;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s}
+.filter-chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.filter-chip:hover:not(.active){border-color:var(--border2);color:var(--text)}
+
+/* TICKER */
+.ticker-wrap{position:fixed;bottom:0;left:0;right:0;background:rgba(6,13,26,0.92);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:9px 14px;display:flex;align-items:center;gap:10px;z-index:100}
+.ticker-badge{font-size:8.5px;font-weight:700;letter-spacing:0.1em;background:var(--danger);color:#fff;padding:3px 7px;border-radius:5px;flex-shrink:0;animation:pulse 2s infinite}
+.ticker-text{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;flex:1}
+.ticker-inner{display:inline-block;animation:ticker 35s linear infinite}
+
+.spinner{width:15px;height:15px;border:2px solid rgba(255,255,255,0.2);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;display:none}
+.chip{display:inline-flex;align-items:center;gap:5px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);border-radius:100px;padding:3px 10px;font-size:10.5px;color:var(--accent2)}
+.divider{height:1px;background:var(--border);margin:14px 0}
+.mono{font-family:'JetBrains Mono',monospace}
+
+@keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ticker{from{transform:translateX(105%)}to{transform:translateX(-100%)}}
+@keyframes ping{0%{transform:scale(1);opacity:.7}70%{transform:scale(2.5);opacity:0}100%{transform:scale(2.5);opacity:0}}
+@keyframes scanDown{0%{top:-2px}100%{top:100%}}
+@keyframes rockHurricane{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes toastIn{from{opacity:0;transform:translateY(-10px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes checkPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.fade-in{animation:fadeUp .5s ease both}
+.d1{animation-delay:.35s}.d2{animation-delay:.45s}.d3{animation-delay:.55s}.d4{animation-delay:.65s}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+</style>
+</head>
+<body>
+<div class="orb orb1"></div><div class="orb orb2"></div>
+<div class="toast-stack" id="toastStack"></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModalBtn()">×</button>
+    <div class="modal-title" id="modalTitle"></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="container">
+<header>
+  <div class="logo-badge"><span class="dot-live"></span> AI SYSTEM ONLINE — POST HURRICANE MELISSA</div>
+  <h1>PowerGuard AI</h1>
+  <p class="tagline">Intelligent power restoration monitoring across all 14 Jamaican parishes — 24-hour check cycle active.</p>
+</header>
+
+<div class="alert-banner" id="alertBanner">
+  <div class="alert-icon">🌀</div>
+  <div class="alert-text">
+    <strong>Hurricane Melissa — Recovery Mode Active</strong>
+    <span>All 14 parishes monitored · Last cycle: <span id="lastCycle">checking...</span></span>
+  </div>
+  <button class="alert-dismiss" onclick="dismissAlert()">Dismiss</button>
+</div>
+
+<!-- NAV TABS -->
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="showView('dashboard',this)">📊 Map</button>
+  <button class="nav-tab" onclick="showView('parishes',this)">🗺 Parishes</button>
+  <button class="nav-tab" onclick="showView('scanner',this)">🤖 AI Scan</button>
+  <button class="nav-tab" onclick="showView('teams',this)">🔧 Teams</button>
+  <button class="nav-tab" onclick="showView('weather',this)">🌩 Weather</button>
+</div>
+
+<!-- ═══ VIEW: DASHBOARD ═══ -->
+<div class="view active" id="view-dashboard">
+  <p class="section-title">Live Overview — All 14 Parishes</p>
+  <div class="stats-row">
+    <div class="stat-card d1 fade-in" onclick="openStatModal('outages')">
+      <div class="stat-val red" id="stat-outages">0</div>
+      <div class="stat-label">Outage Reports</div>
+      <div class="stat-trend" style="color:var(--danger)">▲ +18 this hr</div>
+    </div>
+    <div class="stat-card d2 fade-in" onclick="openStatModal('risk')">
+      <div class="stat-val yellow" id="stat-risk">0</div>
+      <div class="stat-label">Businesses At Risk</div>
+      <div class="stat-trend" style="color:var(--warn)">▼ -6 restored</div>
+    </div>
+    <div class="stat-card d3 fade-in" onclick="openStatModal('restored')">
+      <div class="stat-val green" id="stat-restored">0</div>
+      <div class="stat-label">Parishes Cleared</div>
+      <div class="stat-trend" style="color:var(--success)">▲ +2 today</div>
+    </div>
+  </div>
+
+  <!-- 24hr check ring -->
+  <div class="check-banner" id="checkBanner">
+    <div class="check-icon">🔄</div>
+    <div class="check-info">
+      <div class="check-title">24-Hour Parish Check Cycle</div>
+      <div class="check-sub" id="checkSubText">Next full scan in <strong id="nextCheckCountdown">--:--:--</strong> · <span id="checksComplete">0</span>/14 parishes checked</div>
+    </div>
+    <div class="check-ring">
+      <svg class="ring-svg" width="48" height="48" viewBox="0 0 48 48">
+        <circle class="ring-bg" cx="24" cy="24" r="20"/>
+        <circle class="ring-fill" cx="24" cy="24" r="20" id="ringFill" stroke-dashoffset="126"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- MAP -->
+  <p class="section-title">Jamaica Grid Map — 14 Parishes</p>
+  <div class="card fade-in d4">
+    <div class="map-wrap" id="mapWrap">
+      <div class="map-tooltip" id="mapTooltip"></div>
+      <div class="map-time" id="mapClock">--:--:--</div>
+      <svg class="map" viewBox="0 0 500 260" xmlns="http://www.w3.org/2000/svg" id="mainMap">
+        <rect width="500" height="260" fill="#0b1623"/>
+        <!-- Grid -->
+        <g stroke="rgba(59,130,246,0.05)" stroke-width="1">
+          <line x1="0" y1="52" x2="500" y2="52"/><line x1="0" y1="104" x2="500" y2="104"/>
+          <line x1="0" y1="156" x2="500" y2="156"/><line x1="0" y1="208" x2="500" y2="208"/>
+          <line x1="100" y1="0" x2="100" y2="260"/><line x1="200" y1="0" x2="200" y2="260"/>
+          <line x1="300" y1="0" x2="300" y2="260"/><line x1="400" y1="0" x2="400" y2="260"/>
+        </g>
+        <!-- Jamaica outline suggestion (faint) -->
+        <path d="M60,120 Q90,80 150,70 Q220,60 290,65 Q360,70 420,90 Q460,105 470,130 Q460,155 420,165 Q360,175 290,170 Q220,165 150,160 Q90,155 60,140 Z" fill="rgba(59,130,246,0.03)" stroke="rgba(59,130,246,0.08)" stroke-width="1"/>
+        <!-- All 14 parish zones rendered by JS -->
+        <g id="mapZones"></g>
+        <!-- Drone markers -->
+        <text x="165" y="95" font-size="12" text-anchor="middle" id="droneMarker1">🚁</text>
+        <text x="320" y="80" font-size="10" text-anchor="middle" id="droneMarker2">🚁</text>
+      </svg>
+      <div class="map-label">Jamaica — All 14 Parishes · Click any parish</div>
+    </div>
+    <div class="map-legend" style="margin-top:10px">
+      <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div>Critical</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div>High</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div>Monitor</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#10b981"></div>Restored</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#6366f1"></div>Checking</div>
+    </div>
+  </div>
+
+  <!-- FILTER + ZONE LIST -->
+  <div class="controls-row">
+    <button class="filter-chip active" onclick="filterZones('all',this)">All</button>
+    <button class="filter-chip" onclick="filterZones('critical',this)">🔴 Critical</button>
+    <button class="filter-chip" onclick="filterZones('high',this)">🟡 High</button>
+    <button class="filter-chip" onclick="filterZones('monitor',this)">🔵 Monitor</button>
+    <button class="filter-chip" onclick="filterZones('done',this)">✅ Restored</button>
+  </div>
+  <p class="section-title">Priority Repair Queue</p>
+  <div class="card" id="zoneList"></div>
+
+  <!-- FOOD -->
+  <p class="section-title">Food Spoilage Risk Tracker</p>
+  <div class="food-grid" id="foodGrid"></div>
+</div><!-- end dashboard -->
+
+<!-- ═══ VIEW: PARISHES (24hr check) ═══ -->
+<div class="view" id="view-parishes">
+  <p class="section-title">24-Hour Parish Check Cycle</p>
+
+  <!-- Timer card -->
+  <div class="card" style="background:linear-gradient(135deg,rgba(6,182,212,0.08),rgba(59,130,246,0.06))">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:800;margin-bottom:4px">Next Full Scan</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:26px;color:var(--accent2)" id="bigCountdown">--:--:--</div>
+      </div>
+      <div class="check-ring" style="width:64px;height:64px">
+        <svg class="ring-svg" width="64" height="64" viewBox="0 0 64 64">
+          <circle class="ring-bg" cx="32" cy="32" r="28" stroke-width="5"/>
+          <circle class="ring-fill" cx="32" cy="32" r="28" stroke-width="5" id="bigRingFill" stroke-dasharray="176" stroke-dashoffset="176"/>
+        </svg>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <div class="chip" id="cycleChip1">🔄 Cycle #<span id="cycleNum">1</span></div>
+      <div class="chip" id="cycleChip2">✅ <span id="checkedCount">0</span>/14 Checked</div>
+      <div class="chip" id="cycleChip3">⚠️ <span id="overdueCount">0</span> Overdue</div>
+    </div>
+  </div>
+
+  <!-- Run manual check button -->
+  <button class="btn-primary" style="margin-bottom:16px" onclick="runManualCheck()">
+    <span>🔍</span><span>Run Full 14-Parish Check Now</span><div class="spinner" id="checkSpinner"></div>
+  </button>
+
+  <!-- Parish check grid -->
+  <p class="section-title">Parish Status — Last 24 Hours</p>
+  <div class="parish-check-grid" id="parishCheckGrid"></div>
+
+  <!-- Check log -->
+  <p class="section-title" style="margin-top:18px">Check Log</p>
+  <div class="card">
+    <div class="timeline" id="checkLog"></div>
+  </div>
+</div><!-- end parishes -->
+
+<!-- ═══ VIEW: AI SCANNER ═══ -->
+<div class="view" id="view-scanner">
+  <p class="section-title">AI Fault Prediction Engine</p>
+  <div class="card">
+    <div style="font-size:12.5px;color:var(--muted);margin-bottom:14px;line-height:1.65">
+      Select any of the 14 parishes and run the AI scanner. PowerGuard analyses fault patterns, infrastructure age, flood data, and wind damage to predict the fastest repair path.
+    </div>
+    <select class="zone-select" id="zone-select"></select>
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+      <span style="font-size:11.5px;color:var(--muted);align-self:center">Scan Focus:</span>
+      <button class="filter-chip active" onclick="setScanFocus('food',this)">🍽 Food</button>
+      <button class="filter-chip" onclick="setScanFocus('infra',this)">⚡ Infrastructure</button>
+      <button class="filter-chip" onclick="setScanFocus('speed',this)">🚀 Speed</button>
+    </div>
+    <button class="btn-primary" id="scan-btn" onclick="runScan()">
+      <span>⚡</span><span id="btn-text">Run AI Fault Scan</span><div class="spinner" id="spinner"></div>
+    </button>
+    <div class="scan-lines" id="scanAnim"><div class="scan-line"></div><div class="scan-text" id="scanMsg">Initialising...</div></div>
+    <div id="ai-result">
+      <div class="ai-result-card">
+        <div class="ai-header">🤖 AI Analysis Complete — <span id="scanFocusLabel">Food Priority</span></div>
+        <div class="ai-row"><span class="ai-row-label">Fault Type</span><span class="ai-row-val" id="res-fault">—</span></div>
+        <div class="ai-row"><span class="ai-row-label">Severity</span><span class="ai-row-val" id="res-severity">—</span></div>
+        <div style="margin:10px 0 4px;font-size:11px;color:var(--muted)">Confidence Score</div>
+        <div class="progress-wrap"><div class="progress-bar" id="conf-bar" style="width:0%"></div></div>
+        <div style="font-size:11px;color:var(--accent2);text-align:right;margin-bottom:10px;font-family:'JetBrains Mono',monospace" id="conf-pct">—</div>
+        <div class="ai-row"><span class="ai-row-label">Recommended Team</span><span class="ai-row-val" id="res-team">—</span></div>
+        <div class="ai-row"><span class="ai-row-label">Est. Restoration</span><span class="ai-row-val" style="color:var(--success)" id="res-eta">—</span></div>
+        <div class="ai-row"><span class="ai-row-label">Food Savings</span><span class="ai-row-val" style="color:var(--warn)" id="res-savings">—</span></div>
+        <div class="action-box" id="res-action"></div>
+        <button class="btn-primary" style="margin-top:13px;font-size:12.5px;padding:12px" onclick="dispatchTeam()">📡 Dispatch Team Now</button>
+      </div>
+    </div>
+  </div>
+  <p class="section-title">Recent Scans</p>
+  <div class="card" id="scanHistory"><div style="font-size:12px;color:var(--muted);text-align:center;padding:10px 0">No scans yet.</div></div>
+</div><!-- end scanner -->
+
+<!-- ═══ VIEW: TEAMS ═══ -->
+<div class="view" id="view-teams">
+  <p class="section-title">Active Drone Fleet</p>
+  <div class="drone-grid" id="droneGrid"></div>
+  <p class="section-title" style="margin-top:18px">Dispatched Repair Teams</p>
+  <div class="card" id="teamList"></div>
+  <p class="section-title">Quick Dispatch</p>
+  <div class="card">
+    <div style="font-size:12.5px;color:var(--muted);margin-bottom:12px">Send a standby team to an unassigned parish.</div>
+    <select class="zone-select" id="dispatch-zone">
+      <option value="">— Select Parish —</option>
+    </select>
+    <select class="zone-select" id="dispatch-team">
+      <option value="">— Select Available Team —</option>
+      <option value="charlie">🛠️ Team Charlie (Standby)</option>
+      <option value="echo">🔌 Team Echo (Standby)</option>
+    </select>
+    <button class="btn-primary" onclick="quickDispatch()">🚐 Dispatch Team</button>
+  </div>
+  <p class="section-title">Activity Log</p>
+  <div class="card"><div class="timeline" id="activityLog"></div></div>
+</div><!-- end teams -->
+
+<!-- ═══ VIEW: WEATHER ═══ -->
+<div class="view" id="view-weather">
+  <p class="section-title">Storm Intelligence</p>
+  <div class="weather-card">
+    <div class="weather-header">
+      <div class="weather-title">🌀 Hurricane Melissa</div>
+      <div class="weather-time" id="weatherClock">--:--</div>
+    </div>
+    <div class="weather-row">
+      <div class="weather-stat"><div class="weather-val" id="w-wind">0</div><div class="weather-unit">km/h Winds</div></div>
+      <div class="weather-stat"><div class="weather-val" id="w-rain">0</div><div class="weather-unit">mm Rainfall</div></div>
+      <div class="weather-stat"><div class="weather-val">Cat 2</div><div class="weather-unit">Category</div></div>
+    </div>
+    <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">Storm Path — Next 12 Hours</div>
+    <svg width="100%" height="50" viewBox="0 0 440 50" style="border-radius:8px;background:rgba(0,0,0,0.2)">
+      <defs><linearGradient id="pg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#ef4444;stop-opacity:.7"/><stop offset="60%" style="stop-color:#f59e0b;stop-opacity:.5"/><stop offset="100%" style="stop-color:#3b82f6;stop-opacity:.3"/></linearGradient></defs>
+      <path d="M20,35 Q100,15 190,25 Q270,35 360,18 Q400,12 440,16" stroke="url(#pg)" stroke-width="2.5" fill="none" stroke-dasharray="6,3"/>
+      <circle cx="80" cy="22" r="5" fill="#ef4444" opacity=".8"/><text x="80" y="14" text-anchor="middle" fill="rgba(252,165,165,.7)" font-size="8" font-family="DM Sans">NOW</text>
+      <circle cx="230" cy="29" r="4" fill="#f59e0b" opacity=".6"/><text x="230" y="44" text-anchor="middle" fill="rgba(252,211,77,.6)" font-size="8" font-family="DM Sans">+6h</text>
+      <circle cx="400" cy="17" r="3" fill="#3b82f6" opacity=".5"/><text x="400" y="12" text-anchor="middle" fill="rgba(147,197,253,.5)" font-size="8" font-family="DM Sans">+12h</text>
+    </svg>
+  </div>
+  <p class="section-title">All-Parish Risk Forecast</p>
+  <div class="card" id="weatherZones"></div>
+  <p class="section-title">AI Impact Prediction</p>
+  <div class="card">
+    <div id="weatherPredictions"></div>
+    <div class="divider"></div>
+    <button class="btn-secondary" onclick="refreshWeather()" style="width:100%;text-align:center">🔄 Refresh Weather Data</button>
+  </div>
+</div><!-- end weather -->
+
+</div><!-- container -->
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-badge">LIVE</div>
+  <div class="ticker-text"><span class="ticker-inner" id="tickerInner">
+    ⚡ Kingston — Transformer replacement in progress &nbsp;·&nbsp;
+    🔴 Portmore — AI detected flood damage substation B3 &nbsp;·&nbsp;
+    ✅ St. Elizabeth fully restored — 14 food vendors operational &nbsp;·&nbsp;
+    ⚠️ St. Catherine — Line fault pole #KP-447, Team Charlie standby &nbsp;·&nbsp;
+    🚁 Drone Alpha over Kingston, Beta over St. Ann &nbsp;·&nbsp;
+    🤖 AI confidence: 94% on fault location across all 14 parishes &nbsp;·&nbsp;
+    🔄 24-hour check cycle active — all parishes monitored &nbsp;·&nbsp;
+    📡 PowerGuard AI — Jamaica-wide power protection
+  </span></div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════
+   ALL 14 JAMAICAN PARISHES — with map positions
+══════════════════════════════════════════════════════ */
+const PARISHES = [
+  // Critical
+  { id:'kingston',     name:'Kingston',          parish:'Kingston',          sub:'23 restaurants · Transformer failure',       badge:'⚡', priority:'critical', eta:'1.5 hrs', cx:240, cy:148, r:14, businesses:23, faultType:'Transformer Overload + Flood Damage',          confidence:94, team:'Team Alpha',   savings:'JMD $280,000', action:'Bypass transformer at sub-station 3A, reroute via KCN-7. Prioritise Constant Spring Road restaurants.' },
+  { id:'stjames',      name:'St. James',         parish:'St. James',         sub:'19 vendors · Substation flood damage',       badge:'⚡', priority:'critical', eta:'2.2 hrs', cx:105, cy:88,  r:16, businesses:19, faultType:'Substation Flood Inundation',                  confidence:89, team:'Team Bravo',   savings:'JMD $240,000', action:'Deploy mobile generator to Montego Bay vendor cluster. Drain substation MBJ-2. High hotel kitchen density — prioritise.' },
+  // High
+  { id:'portmore',     name:'Portmore/St.Cath',  parish:'St. Catherine',     sub:'18 vendors · Flood substation B3',           badge:'🔌', priority:'high',     eta:'2.0 hrs', cx:200, cy:160, r:13, businesses:18, faultType:'Substation Flood Inundation',                  confidence:88, team:'Team Bravo',   savings:'JMD $210,000', action:'Temporary bypass via mobile generator for 6 vendor clusters. Drain substation B3 before full restoration.' },
+  { id:'stcatherine',  name:'St. Catherine',     parish:'St. Catherine',     sub:'15 vendors · Overhead line fault',           badge:'🔌', priority:'high',     eta:'3.0 hrs', cx:185, cy:145, r:18, businesses:15, faultType:'Overhead Line Fault (Wind Damage)',              confidence:87, team:'Team Charlie', savings:'JMD $175,000', action:'Isolate section poles SP-220 to SP-238. Spanish Town market corridor first. Deploy drone survey before crew.' },
+  { id:'westmoreland', name:'Westmoreland',      parish:'Westmoreland',      sub:'12 vendors · Multiple pole damage',          badge:'🔌', priority:'high',     eta:'3.5 hrs', cx:68,  cy:155, r:15, businesses:12, faultType:'Multiple Pole Knockdowns',                      confidence:82, team:'Team Delta',   savings:'JMD $130,000', action:'4 poles down on Savanna-la-Mar feed road. Reroute via secondary path to restore partial power. Alert 12 vendors.' },
+  { id:'manchest',     name:'Manchester',        parish:'Manchester',        sub:'11 restaurants · Line fault + flooding',     badge:'🔌', priority:'high',     eta:'3.2 hrs', cx:195, cy:185, r:14, businesses:11, faultType:'Combined Wind + Flood Fault',                   confidence:85, team:'Team Echo',    savings:'JMD $155,000', action:'Mandeville town centre priority. Cross-reference flood sensor data before sending crew. Fuse junction MCH-14.' },
+  { id:'clarendon',    name:'Clarendon',         parish:'Clarendon',         sub:'9 vendors · Pole damage',                   badge:'🔌', priority:'high',     eta:'4.0 hrs', cx:220, cy:185, r:16, businesses:9,  faultType:'Multiple Pole Knockdowns',                      confidence:83, team:'Team Delta',   savings:'JMD $98,000',  action:'4 poles down on main feed road. Reroute via secondary path B to restore partial power within 2 hrs.' },
+  // Monitor
+  { id:'stann',        name:'St. Ann',           parish:'St. Ann',           sub:'8 vendors · Monitoring — partial outage',   badge:'📡', priority:'monitor',  eta:'4.5 hrs', cx:230, cy:95,  r:18, businesses:8,  faultType:'Partial Distribution Failure',                  confidence:79, team:'Nearest Unit', savings:'JMD $85,000',  action:'Ocho Rios tourist corridor partially affected. Monitor sensor grid STA-North. Dispatch if fault worsens.' },
+  { id:'trelawny',     name:'Trelawny',          parish:'Trelawny',          sub:'6 vendors · Sensor monitoring',             badge:'📡', priority:'monitor',  eta:'5.0 hrs', cx:158, cy:88,  r:14, businesses:6,  faultType:'Fuse Blown — Distribution',                     confidence:91, team:'Nearest Unit', savings:'JMD $62,000',  action:'Single fuse failure junction TRE-08. Fast fix — 40 min once team on site. Deploy from Falmouth depot.' },
+  { id:'hanover',      name:'Hanover',           parish:'Hanover',           sub:'5 vendors · Low risk, monitoring',          badge:'📡', priority:'monitor',  eta:'5.5 hrs', cx:72,  cy:95,  r:12, businesses:5,  faultType:'Minor Distribution Fault',                      confidence:76, team:'Nearest Unit', savings:'JMD $48,000',  action:'Lucea area has minor fault. Confirm via drone before dispatching. Low food inventory density — medium priority.' },
+  { id:'stmary',       name:'St. Mary',          parish:'St. Mary',          sub:'7 vendors · Monitoring — stable',           badge:'📡', priority:'monitor',  eta:'4.8 hrs', cx:298, cy:100, r:14, businesses:7,  faultType:'Overhead Line Stress',                          confidence:80, team:'Nearest Unit', savings:'JMD $72,000',  action:'Port Maria coastal area — storm surge risk to grid. Pre-position crew. Monitor wind sensor STM-Coast.' },
+  // Restored
+  { id:'steli',        name:'St. Elizabeth',     parish:'St. Elizabeth',     sub:'14 vendors · Fully restored',               badge:'✅', priority:'done',     eta:'Done',    cx:145, cy:190, r:15, businesses:14, faultType:'—',                                             confidence:100,team:'—',            savings:'JMD $148,000', action:'Fully restored at 08:55. No further action needed.' },
+  { id:'portland',     name:'Portland',          parish:'Portland',          sub:'5 vendors · Restored — remote area',        badge:'✅', priority:'done',     eta:'Done',    cx:360, cy:100, r:13, businesses:5,  faultType:'—',                                             confidence:100,team:'—',            savings:'JMD $52,000',  action:'Port Antonio fully restored 09:10. Crew available for reassignment.' },
+  { id:'stthomas',     name:'St. Thomas',        parish:'St. Thomas',        sub:'6 vendors · Restored',                      badge:'✅', priority:'done',     eta:'Done',    cx:318, cy:155, r:13, businesses:6,  faultType:'—',                                             confidence:100,team:'—',            savings:'JMD $65,000',  action:'Morant Bay restored at 09:30. Team Delta available.' },
+];
+
+/* ── TEAMS ── */
+const TEAMS = [
+  { id:'alpha',   emoji:'🔧', name:'Team Alpha',   loc:'En route to Kingston',         status:'enroute',  detail:'5 engineers · ETA 1.5 hrs · Transformer replacement kit · Drone feed active' },
+  { id:'bravo',   emoji:'⚡', name:'Team Bravo',   loc:'Working — Portmore Substation',status:'active',   detail:'4 engineers · On-site 08:30 · Drain pump deployed at sub B3' },
+  { id:'charlie', emoji:'🛠️', name:'Team Charlie', loc:'Standby — Spanish Town depot', status:'standby',  detail:'6 engineers · Ready to deploy · Pole replacement truck loaded' },
+  { id:'delta',   emoji:'🔌', name:'Team Delta',   loc:'Completed — St. Thomas ✓',     status:'complete', detail:'3 engineers · St. Thomas restored 09:30 · Available for reassignment' },
+  { id:'echo',    emoji:'🔩', name:'Team Echo',    loc:'Standby — Mandeville base',    status:'standby',  detail:'4 engineers · Covering Manchester/Clarendon corridor' },
+];
+
+const DRONES = [
+  { id:'DR-A1', name:'Drone Alpha',   status:'Surveying Kingston',  battery:74, active:true  },
+  { id:'DR-B2', name:'Drone Beta',    status:'Surveying St. Ann',   battery:88, active:true  },
+  { id:'DR-C3', name:'Drone Charlie', status:'Charging — Base',     battery:32, active:false },
+  { id:'DR-D4', name:'Drone Delta',   status:'Standby — Montego',   battery:95, active:false },
+];
+
+const FOOD_ITEMS = [
+  { emoji:'🥩', name:'Meat & Fish',   risk:91, color:'#ef4444,#dc2626', detail:'Risk peaks after 4 hours. 28 vendors island-wide carry $40K+ in perishable stock. Immediate priority across Kingston and St. James.', hours:'4+ hr' },
+  { emoji:'🥛', name:'Dairy',         risk:84, color:'#f59e0b,#ef4444', detail:'Milk, cheese, yoghurt spoil within 3 hours. 22 vendors in Portmore and St. Catherine at highest exposure.', hours:'3+ hr' },
+  { emoji:'🥗', name:'Prepared Food', risk:76, color:'#f59e0b,#f97316', detail:'Pre-cooked meals at serious risk after 2 hours. Restaurant kitchens across Kingston and Montego Bay reporting full fridges.', hours:'2+ hr' },
+  { emoji:'🥦', name:'Vegetables',    risk:45, color:'#10b981,#f59e0b', detail:'Most vegetables tolerate up to 6 hours without cooling. Monitor after 8 hours across rural parishes.', hours:'6+ hr' },
+  { emoji:'🍹', name:'Beverages',     risk:62, color:'#f59e0b,#f97316', detail:'Juices and perishable drinks at 62% risk. Tourism zones in St. Ann and Trelawny particularly exposed.', hours:'3+ hr' },
+  { emoji:'🍞', name:'Bakery',        risk:28, color:'#10b981,#3b82f6', detail:'Baked goods most resilient. Bread safe for 8+ hours. Lowest priority for cold-chain intervention.', hours:'8+ hr' },
+];
+
+const ACTIVITY_LOG = [
+  { time:'09:42', text:'🟢 St. Thomas fully restored — 6 vendors back online', color:'#10b981' },
+  { time:'09:31', text:'🚁 Drone Alpha deployed over Kingston', color:'#3b82f6' },
+  { time:'09:18', text:'🔴 Portmore flood damage confirmed by AI sensor', color:'#ef4444' },
+  { time:'09:05', text:'⚡ Team Alpha dispatched to Kingston', color:'#f59e0b' },
+  { time:'08:55', text:'🟢 St. Elizabeth restored — 14 vendors operational', color:'#10b981' },
+  { time:'08:50', text:'🌀 Hurricane Melissa recovery mode activated — 14 parishes', color:'#ef4444' },
+  { time:'08:30', text:'🤖 PowerGuard AI online — scanning all 14 parishes', color:'#3b82f6' },
+];
+
+/* ── 24HR CHECK STATE ── */
+// Each parish stores: lastChecked (ms timestamp), checkStatus
+const PARISH_CHECKS = {};
+const CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000; // 24 hours
+const CHECK_LOG = [];
+let cycleNumber = 1;
+let nextCheckTime = Date.now() + CHECK_INTERVAL_MS;
+
+function initParishChecks() {
+  const now = Date.now();
+  PARISHES.forEach((p, i) => {
+    // Simulate staggered last-check times for demo realism
+    const hoursAgo = [2,5,8,11,14,16,18,20,22,23,24,26,28,30][i] * 3600000;
+    PARISH_CHECKS[p.id] = {
+      lastChecked: now - hoursAgo,
+      status: hoursAgo > CHECK_INTERVAL_MS ? 'overdue' : hoursAgo > CHECK_INTERVAL_MS * 0.85 ? 'due-soon' : 'ok',
+      checkCount: Math.floor(Math.random() * 5) + 1,
+    };
+  });
+  // Seed check log
+  const logEntries = [
+    { time:'09:42', text:'✅ St. Thomas — Check complete · All sensors nominal', color:'#10b981' },
+    { time:'09:30', text:'✅ St. Elizabeth — Check complete · Grid stable post-restoration', color:'#10b981' },
+    { time:'09:15', text:'⚠️ Kingston — Check complete · Fault confirmed, team dispatched', color:'#f59e0b' },
+    { time:'09:00', text:'🔄 Automatic 24-hour check cycle initiated — all 14 parishes', color:'#3b82f6' },
+    { time:'08:30', text:'✅ Portland — Check complete · Minor fault repaired remotely', color:'#10b981' },
+  ];
+  CHECK_LOG.push(...logEntries);
+}
+
+/* ── STATE ── */
+let currentFilter = 'all';
+let scanFocus = 'food';
+let scanHistory = [];
+let dispatchedZones = new Set();
+
+/* ══════════════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════════════ */
+window.addEventListener('load', () => {
+  initParishChecks();
+  buildMapZones();
+  renderZoneList('all');
+  renderFoodGrid();
+  renderTeams();
+  renderDrones();
+  renderActivityLog();
+  renderParishCheckGrid();
+  renderCheckLog();
+  renderWeatherZones();
+  renderWeatherPredictions();
+  buildScannerSelect();
+  buildDispatchSelect();
+  startClocks();
+  start24hrTimer();
+  animateStats();
+  animateWeatherStats();
+  setupMapInteraction();
+});
+
+/* ══════════════════════════════════════════════════════
+   MAP BUILDING
+══════════════════════════════════════════════════════ */
+function buildMapZones() {
+  const g = document.getElementById('mapZones');
+  const colorMap = { critical:'#ef4444', high:'#f59e0b', monitor:'#3b82f6', done:'#10b981' };
+  const pingPriority = ['critical'];
+
+  g.innerHTML = PARISHES.map(p => {
+    const col = colorMap[p.priority];
+    const ping = pingPriority.includes(p.priority);
+    const labelY = p.cy + p.r + 12;
+    return `
+      <g class="map-zone" data-id="${p.id}" style="cursor:pointer">
+        <circle cx="${p.cx}" cy="${p.cy}" r="${p.r + 6}" fill="${col}18" stroke="${col}55" stroke-width="1"/>
+        <circle cx="${p.cx}" cy="${p.cy}" r="${p.r * 0.5}" fill="${col}"/>
+        ${ping ? `<circle cx="${p.cx}" cy="${p.cy}" r="${p.r * 0.5}" fill="none" stroke="${col}" stroke-width="2" style="animation:ping 2s ${p.cx%3 * 0.4}s infinite"/>` : ''}
+        <text x="${p.cx}" y="${labelY}" text-anchor="middle" fill="${col}cc" font-size="7.5" font-family="DM Sans,sans-serif" font-weight="600">${p.name}</text>
+      </g>`;
+  }).join('');
+}
+
+function setupMapInteraction() {
+  document.querySelectorAll('.map-zone').forEach(g => {
+    const id = g.dataset.id;
+    const p = PARISHES.find(x => x.id === id);
+    if (!p) return;
+
+    g.addEventListener('click', () => openZoneModal(id));
+    g.addEventListener('mouseenter', () => {
+      const tt = document.getElementById('mapTooltip');
+      const col = {critical:'#fca5a5',high:'#fcd34d',monitor:'#93c5fd',done:'#6ee7b7'}[p.priority];
+      tt.innerHTML = `<strong style="color:var(--text)">${p.name}</strong><br><span style="color:var(--muted)">${p.sub}</span><br><span style="color:${col}">${p.priority.toUpperCase()}</span>`;
+      const wrap = document.getElementById('mapWrap');
+      const rect = wrap.getBoundingClientRect();
+      const svgW = rect.width, svgH = rect.height;
+      const px = (p.cx / 500) * svgW, py = (p.cy / 260) * svgH;
+      tt.style.left = Math.min(px + 12, svgW - 165) + 'px';
+      tt.style.top = Math.max(py - 65, 6) + 'px';
+      tt.classList.add('show');
+    });
+    g.addEventListener('mouseleave', () => document.getElementById('mapTooltip').classList.remove('show'));
+  });
+}
+
+/* ══════════════════════════════════════════════════════
+   24-HOUR TIMER
+══════════════════════════════════════════════════════ */
+function start24hrTimer() {
+  function updateTimer() {
+    const remaining = Math.max(0, nextCheckTime - Date.now());
+    const h = Math.floor(remaining / 3600000);
+    const m = Math.floor((remaining % 3600000) / 60000);
+    const s = Math.floor((remaining % 60000) / 1000);
+    const fmt = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+
+    const cd = document.getElementById('nextCheckCountdown');
+    const bcd = document.getElementById('bigCountdown');
+    if (cd) cd.textContent = fmt;
+    if (bcd) bcd.textContent = fmt;
+
+    // Ring progress (elapsed of 24h)
+    const elapsed = CHECK_INTERVAL_MS - remaining;
+    const pct = elapsed / CHECK_INTERVAL_MS;
+    const smallOffset = 126 * (1 - pct);
+    const bigOffset = 176 * (1 - pct);
+    const rf = document.getElementById('ringFill');
+    const brf = document.getElementById('bigRingFill');
+    if (rf) rf.style.strokeDashoffset = smallOffset;
+    if (brf) brf.style.strokeDashoffset = bigOffset;
+
+    // Update cycle badge sub
+    const sub = document.getElementById('checkSubText');
+    const checked = Object.values(PARISH_CHECKS).filter(c => c.status === 'ok').length;
+    const overdue = Object.values(PARISH_CHECKS).filter(c => c.status === 'overdue').length;
+    if (sub) sub.innerHTML = `Next full scan in <strong>${fmt}</strong> · ${checked}/14 parishes in check`;
+    const cc = document.getElementById('checkedCount');
+    const oc = document.getElementById('overdueCount');
+    if (cc) cc.textContent = checked;
+    if (oc) oc.textContent = overdue;
+
+    // Auto trigger when time hits 0
+    if (remaining === 0) {
+      nextCheckTime = Date.now() + CHECK_INTERVAL_MS;
+      cycleNumber++;
+      autoRunCheck();
+    }
+  }
+  updateTimer();
+  setInterval(updateTimer, 1000);
+}
+
+function autoRunCheck() {
+  cycleNumber++;
+  const cn = document.getElementById('cycleNum');
+  if (cn) cn.textContent = cycleNumber;
+  CHECK_LOG.unshift({ time: new Date().toLocaleTimeString().slice(0,5), text:`🔄 Auto check cycle #${cycleNumber} — all 14 parishes scanned`, color:'#3b82f6' });
+  renderCheckLog();
+  showToast('🔄', `24-hour check cycle #${cycleNumber} completed for all 14 parishes.`, 'info');
+}
+
+function runManualCheck() {
+  const btn = event.currentTarget;
+  const sp = document.getElementById('checkSpinner');
+  btn.disabled = true;
+  if (sp) sp.style.display = 'block';
+
+  let i = 0;
+  const keys = Object.keys(PARISH_CHECKS);
+  const interval = setInterval(() => {
+    if (i >= keys.length) {
+      clearInterval(interval);
+      btn.disabled = false;
+      if (sp) sp.style.display = 'none';
+      const now = Date.now();
+      keys.forEach(k => { PARISH_CHECKS[k].lastChecked = now; PARISH_CHECKS[k].status = 'ok'; });
+      CHECK_LOG.unshift({ time: new Date().toLocaleTimeString().slice(0,5), text:`✅ Manual check complete — all 14 parishes verified`, color:'#10b981' });
+      renderParishCheckGrid();
+      renderCheckLog();
+      showToast('✅', 'Manual check complete — all 14 parishes verified.', 'success');
+      return;
+    }
+    const p = PARISHES[i];
+    PARISH_CHECKS[p.id].lastChecked = Date.now();
+    PARISH_CHECKS[p.id].status = 'ok';
+    CHECK_LOG.unshift({ time: new Date().toLocaleTimeString().slice(0,5), text:`✅ ${p.name} — sensor check passed`, color:'#10b981' });
+    renderParishCheckGrid();
+    renderCheckLog();
+    i++;
+  }, 180);
+}
+
+/* ══════════════════════════════════════════════════════
+   RENDER: PARISH CHECK GRID
+══════════════════════════════════════════════════════ */
+function renderParishCheckGrid() {
+  const grid = document.getElementById('parishCheckGrid');
+  if (!grid) return;
+  const now = Date.now();
+  grid.innerHTML = PARISHES.map(p => {
+    const ch = PARISH_CHECKS[p.id];
+    const ageMs = now - ch.lastChecked;
+    const ageH = (ageMs / 3600000).toFixed(1);
+    const ageFmt = ageH < 1 ? `${Math.round(ageMs/60000)}m ago` : `${ageH}h ago`;
+    const nextMs = CHECK_INTERVAL_MS - ageMs;
+    const nextH = Math.max(0, nextMs / 3600000).toFixed(1);
+    const statusDot = ch.status === 'ok' ? 'ok' : ch.status === 'due-soon' ? 'warn' : 'late';
+    const cardCls = ch.status === 'ok' ? 'checked' : ch.status === 'due-soon' ? 'due-soon' : 'overdue';
+    const priColor = {critical:'var(--danger)',high:'var(--warn)',monitor:'var(--accent)',done:'var(--success)'}[p.priority];
+    return `
+    <div class="parish-check-card ${cardCls}" onclick="openZoneModal('${p.id}')">
+      <div class="pcc-status ${statusDot}"></div>
+      <div class="pcc-name" style="color:${priColor}">${p.name}</div>
+      <div class="pcc-last">Last: ${ageFmt}</div>
+      <div class="pcc-next">${ch.status==='ok'?`Next in ~${nextH}h`:ch.status==='due-soon'?'⚠️ Due soon':'🔴 OVERDUE'}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderCheckLog() {
+  const el = document.getElementById('checkLog');
+  if (!el) return;
+  el.innerHTML = CHECK_LOG.slice(0, 10).map(e => `
+    <div class="tl-item">
+      <div class="tl-dot" style="background:${e.color}"></div>
+      <div class="tl-time">${e.time}</div>
+      <div class="tl-text">${e.text}</div>
+    </div>`).join('');
+}
+
+/* ══════════════════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════════════════ */
+function showView(name, btn) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ══════════════════════════════════════════════════════
+   CLOCKS
+══════════════════════════════════════════════════════ */
+function startClocks() {
+  function tick() {
+    const t = new Date().toLocaleTimeString('en-JM', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+    ['mapClock','weatherClock'].forEach(id => { const el=document.getElementById(id); if(el) el.textContent=t; });
+    // Update last cycle display
+    const lc = document.getElementById('lastCycle');
+    if (lc) lc.textContent = new Date().toLocaleTimeString('en-JM', {hour:'2-digit',minute:'2-digit'});
+  }
+  tick(); setInterval(tick, 1000);
+}
+
+/* ══════════════════════════════════════════════════════
+   STATS
+══════════════════════════════════════════════════════ */
+function animateStats() {
+  countUp('stat-outages', 487);
+  countUp('stat-risk', 134);
+  countUp('stat-restored', 3);
+}
+function countUp(id, target) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let c = 0; const step = Math.ceil(target/45);
+  const t = setInterval(() => { c = Math.min(c+step,target); el.textContent=c; if(c>=target)clearInterval(t); },28);
+}
+function animateWeatherStats() {
+  countUp('w-wind', 145); countUp('w-rain', 287);
+}
+
+/* ══════════════════════════════════════════════════════
+   ZONE LIST
+══════════════════════════════════════════════════════ */
+function renderZoneList(filter) {
+  const list = document.getElementById('zoneList');
+  if (!list) return;
+  const filtered = PARISHES.filter(p => filter === 'all' || p.priority === filter);
+  if (!filtered.length) { list.innerHTML = '<div style="font-size:12px;color:var(--muted);text-align:center;padding:10px 0">No parishes match this filter.</div>'; return; }
+  const colMap = { critical:'rgba(239,68,68,0.12)', high:'rgba(245,158,11,0.1)', monitor:'rgba(59,130,246,0.1)', done:'rgba(16,185,129,0.1)' };
+  const chipMap = { critical:'p-critical', high:'p-high', monitor:'p-monitor', done:'p-med' };
+  list.innerHTML = filtered.map(p => `
+    <div class="zone-item" onclick="openZoneModal('${p.id}')">
+      <div class="zone-badge" style="background:${colMap[p.priority]}">${p.badge}</div>
+      <div class="zone-info">
+        <div class="zone-name">${p.name}</div>
+        <div class="zone-sub">${p.sub}${dispatchedZones.has(p.id)?'<span class="chip" style="margin-left:6px">Dispatched</span>':''}</div>
+      </div>
+      <div class="zone-right">
+        <div class="priority-chip ${chipMap[p.priority]}">${p.priority.toUpperCase()}</div>
+        <div class="eta">${p.eta}</div>
+      </div>
+    </div>`).join('');
+}
+
+function filterZones(type, btn) {
+  currentFilter = type;
+  document.querySelectorAll('.controls-row .filter-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderZoneList(type);
+}
+
+/* ══════════════════════════════════════════════════════
+   FOOD
+══════════════════════════════════════════════════════ */
+function renderFoodGrid() {
+  const g = document.getElementById('foodGrid');
+  if (!g) return;
+  g.innerHTML = FOOD_ITEMS.map((f,i) => `
+    <div class="food-card" id="fc-${i}" onclick="toggleFood(${i})">
+      <div class="food-name">${f.emoji} ${f.name}</div>
+      <div class="risk-bar-wrap"><div class="risk-bar" id="fbar-${i}" style="width:0%;background:linear-gradient(90deg,${f.color})"></div></div>
+      <div class="risk-text">${f.risk}% risk · ${f.hours} outage</div>
+      <div class="food-detail">${f.detail}</div>
+    </div>`).join('');
+  setTimeout(() => FOOD_ITEMS.forEach((_,i) => { const b=document.getElementById('fbar-'+i); if(b) b.style.width=FOOD_ITEMS[i].risk+'%'; }), 200);
+}
+function toggleFood(i) { document.getElementById('fc-'+i).classList.toggle('expanded'); }
+
+/* ══════════════════════════════════════════════════════
+   TEAMS + DRONES
+══════════════════════════════════════════════════════ */
+function renderTeams() {
+  const l = document.getElementById('teamList');
+  if (!l) return;
+  const sm = {active:'ts-active',enroute:'ts-enroute',standby:'ts-standby',complete:'ts-active'};
+  const sl = {active:'ON SITE',enroute:'EN ROUTE',standby:'STANDBY',complete:'COMPLETE'};
+  l.innerHTML = TEAMS.map(t => `
+    <div class="team-item" onclick="toggleTeamDetail('${t.id}')">
+      <div class="team-avatar">${t.emoji}</div>
+      <div style="flex:1;min-width:0">
+        <div class="team-name">${t.name}</div>
+        <div class="team-loc">📍 ${t.loc}</div>
+        <div class="team-expand" id="te-${t.id}">${t.detail}</div>
+      </div>
+      <div class="team-status ${sm[t.status]}">${sl[t.status]}</div>
+    </div>`).join('');
+}
+function toggleTeamDetail(id) { document.getElementById('te-'+id).classList.toggle('open'); }
+
+function renderDrones() {
+  const g = document.getElementById('droneGrid');
+  if (!g) return;
+  g.innerHTML = DRONES.map(d => {
+    const bc = d.battery>60?'#10b981':d.battery>30?'#f59e0b':'#ef4444';
+    return `<div class="drone-card ${d.active?'active':''}">
+      <div class="drone-id">${d.id}</div>
+      <div class="drone-status" style="color:${d.active?'var(--accent2)':'var(--muted)'}">${d.active?'🟢 ':''}${d.name}</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:8px">${d.status}</div>
+      <div class="drone-battery"><span>${d.battery}%</span><div class="battery-bar"><div class="battery-fill" style="width:${d.battery}%;background:${bc}"></div></div>🔋</div>
+    </div>`;
+  }).join('');
+}
+
+function renderActivityLog() {
+  const l = document.getElementById('activityLog');
+  if (!l) return;
+  l.innerHTML = ACTIVITY_LOG.map(e => `
+    <div class="tl-item">
+      <div class="tl-dot" style="background:${e.color}"></div>
+      <div class="tl-time">${e.time}</div>
+      <div class="tl-text">${e.text}</div>
+    </div>`).join('');
+}
+
+/* ══════════════════════════════════════════════════════
+   SCANNER
+══════════════════════════════════════════════════════ */
+function buildScannerSelect() {
+  const sel = document.getElementById('zone-select');
+  if (!sel) return;
+  const groups = { critical:'🔴 Critical', high:'🟡 High Priority', monitor:'🔵 Monitor', done:'✅ Restored' };
+  let html = '<option value="">— Choose a Parish —</option>';
+  Object.entries(groups).forEach(([pri, label]) => {
+    const ps = PARISHES.filter(p => p.priority === pri);
+    if (ps.length) {
+      html += `<optgroup label="${label}">`;
+      ps.forEach(p => { html += `<option value="${p.id}">${p.name} (${p.parish})</option>`; });
+      html += '</optgroup>';
+    }
+  });
+  sel.innerHTML = html;
+}
+
+function buildDispatchSelect() {
+  const sel = document.getElementById('dispatch-zone');
+  if (!sel) return;
+  let html = '<option value="">— Select Parish —</option>';
+  PARISHES.filter(p => p.priority !== 'done').forEach(p => {
+    html += `<option value="${p.id}">${p.name}</option>`;
+  });
+  sel.innerHTML = html;
+}
+
+const SCAN_MSGS = [
+  'Connecting to satellite grid data...','Loading weather impact model...',
+  'Analysing infrastructure vulnerability...','Cross-referencing food zone density...',
+  'Running neural fault prediction...','Generating repair priority map...',
+  'Calculating spoilage risk savings...','Analysis complete ✓'
+];
+let scanFocusLabel = 'Food Priority';
+
+function setScanFocus(type, btn) {
+  scanFocus = type;
+  document.querySelectorAll('#view-scanner .filter-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  scanFocusLabel = {food:'Food Priority',infra:'Infrastructure',speed:'Speed Optimised'}[type];
+}
+
+function runScan() {
+  const zone = document.getElementById('zone-select').value;
+  if (!zone) { showToast('⚠️','Please select a parish to scan.','warn'); return; }
+  const btn = document.getElementById('scan-btn');
+  const sp = document.getElementById('spinner');
+  const result = document.getElementById('ai-result');
+  const anim = document.getElementById('scanAnim');
+  const msg = document.getElementById('scanMsg');
+
+  btn.disabled=true; document.getElementById('btn-text').textContent='Scanning...';
+  sp.style.display='block'; result.classList.remove('visible'); anim.classList.add('active');
+
+  let idx=0;
+  const mt = setInterval(() => { if(idx<SCAN_MSGS.length) msg.textContent=SCAN_MSGS[idx++]; }, 290);
+
+  setTimeout(() => {
+    clearInterval(mt); anim.classList.remove('active');
+    const p = PARISHES.find(x => x.id === zone);
+    document.getElementById('res-fault').textContent = p.faultType || 'No fault detected';
+    document.getElementById('res-severity').textContent = p.priority==='critical'?'🔴 Critical':p.priority==='high'?'🟡 High':p.priority==='monitor'?'🔵 Monitor':'✅ Restored';
+    document.getElementById('res-team').textContent = p.team;
+    document.getElementById('res-eta').textContent = p.eta === 'Done' ? 'Already restored' : '~' + p.eta;
+    document.getElementById('res-savings').textContent = p.savings + ' prevented';
+    document.getElementById('res-action').textContent = '✅ ' + p.action;
+    document.getElementById('conf-bar').style.width = '0%';
+    document.getElementById('scanFocusLabel').textContent = scanFocusLabel;
+    result.classList.add('visible');
+    setTimeout(() => {
+      document.getElementById('conf-bar').style.width = p.confidence + '%';
+      document.getElementById('conf-pct').textContent = p.confidence + '% confidence';
+    }, 120);
+
+    // Mark parish as checked
+    PARISH_CHECKS[zone].lastChecked = Date.now();
+    PARISH_CHECKS[zone].status = 'ok';
+    renderParishCheckGrid();
+    CHECK_LOG.unshift({ time: new Date().toLocaleTimeString().slice(0,5), text:`✅ ${p.name} — AI scan complete · ${p.confidence}% confidence`, color:'#10b981' });
+    renderCheckLog();
+
+    scanHistory.unshift({ zone:p.name, confidence:p.confidence, time:new Date().toLocaleTimeString() });
+    renderScanHistory();
+    btn.disabled=false; document.getElementById('btn-text').textContent='Run AI Fault Scan';
+    sp.style.display='none';
+    showToast('🤖', `Scan complete: ${p.name} — ${p.confidence}% confidence`, 'success');
+  }, 2500);
+}
+
+function renderScanHistory() {
+  const el = document.getElementById('scanHistory');
+  if (!el || !scanHistory.length) return;
+  el.innerHTML = scanHistory.map(h => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)">
+      <div><div style="font-size:12.5px;font-weight:600">${h.zone}</div>
+      <div style="font-size:10.5px;color:var(--muted);font-family:'JetBrains Mono',monospace">${h.time}</div></div>
+      <div class="chip">${h.confidence}% conf</div>
+    </div>`).join('');
+}
+
+function dispatchTeam() {
+  const zone = document.getElementById('zone-select').value;
+  if (!zone) { showToast('⚠️','Run a scan first.','warn'); return; }
+  const p = PARISHES.find(x => x.id === zone);
+  dispatchedZones.add(zone);
+  renderZoneList(currentFilter);
+  ACTIVITY_LOG.unshift({ time: new Date().toLocaleTimeString().slice(0,5), text:`📡 Team dispatched to ${p.name}`, color:'#3b82f6' });
+  renderActivityLog();
+  showToast('✅', `Team dispatched to ${p.name}!`, 'success');
+}
+
+/* ══════════════════════════════════════════════════════
+   QUICK DISPATCH
+══════════════════════════════════════════════════════ */
+function quickDispatch() {
+  const zone = document.getElementById('dispatch-zone').value;
+  const team = document.getElementById('dispatch-team').value;
+  if (!zone || !team) { showToast('⚠️','Select both a parish and a team.','warn'); return; }
+  const p = PARISHES.find(x => x.id === zone);
+  const tname = TEAMS.find(t => t.id === team)?.name || team;
+  dispatchedZones.add(zone);
+  ACTIVITY_LOG.unshift({ time: new Date().toLocaleTimeString().slice(0,5), text:`🚐 ${tname} dispatched to ${p.name}`, color:'#3b82f6' });
+  renderActivityLog();
+  renderZoneList(currentFilter);
+  const tc = TEAMS.find(t => t.id === team);
+  if (tc) { tc.status='enroute'; tc.loc=`En route to ${p.name}`; renderTeams(); }
+  showToast('✅', `${tname} en route to ${p.name}.`, 'success');
+}
+
+/* ══════════════════════════════════════════════════════
+   WEATHER
+══════════════════════════════════════════════════════ */
+function renderWeatherZones() {
+  const el = document.getElementById('weatherZones');
+  if (!el) return;
+  const wz = [
+    { name:'Kingston & Portmore', risk:'Extreme', color:'#ef4444', detail:'165 km/h gusts · 340mm rain · High flood risk' },
+    { name:'St. James (Montego Bay)', risk:'Extreme', color:'#ef4444', detail:'158 km/h gusts · Coastal flooding active' },
+    { name:'St. Catherine', risk:'High', color:'#f59e0b', detail:'130 km/h gusts · Power line stress critical' },
+    { name:'Westmoreland', risk:'High', color:'#f59e0b', detail:'125 km/h gusts · Pole knockdown risk very high' },
+    { name:'Manchester & Clarendon', risk:'High', color:'#f59e0b', detail:'118 km/h gusts · Inland flooding' },
+    { name:'St. Ann & Trelawny', risk:'Moderate', color:'#3b82f6', detail:'95 km/h gusts · Tourism corridor monitored' },
+    { name:'St. Mary & Hanover', risk:'Moderate', color:'#3b82f6', detail:'90 km/h gusts · Sensor network active' },
+    { name:'St. Elizabeth', risk:'Low', color:'#10b981', detail:'70 km/h gusts · Conditions improving, restored' },
+    { name:'Portland & St. Thomas', risk:'Low', color:'#10b981', detail:'65 km/h gusts · East coast clearing' },
+  ];
+  el.innerHTML = wz.map((z,i) => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;${i<wz.length-1?'border-bottom:1px solid var(--border)':''}">
+      <div>
+        <div style="font-size:12.5px;font-weight:600">${z.name}</div>
+        <div style="font-size:10.5px;color:var(--muted);margin-top:2px">${z.detail}</div>
+      </div>
+      <div class="priority-chip" style="background:${z.color}22;color:${z.color};flex-shrink:0;margin-left:8px">${z.risk}</div>
+    </div>`).join('');
+}
+
+function renderWeatherPredictions() {
+  const el = document.getElementById('weatherPredictions');
+  if (!el) return;
+  el.innerHTML = [
+    { icon:'⚡', text:'487 fault points across all 14 parishes — 62 additional expected in next 3 hours', color:'var(--danger)' },
+    { icon:'🍽', text:'JMD $2.8M in food spoilage preventable with fast restoration across critical parishes', color:'var(--warn)' },
+    { icon:'🔧', text:'St. Catherine & Westmoreland: repairs must begin within 1 hour to prevent cascade failure', color:'var(--accent2)' },
+    { icon:'🌀', text:'Storm weakening — repair window of opportunity opens in approx. 2.5 hours island-wide', color:'var(--success)' },
+  ].map(p => `<div style="display:flex;gap:11px;align-items:flex-start;margin-bottom:12px"><div style="font-size:18px;flex-shrink:0">${p.icon}</div><div style="font-size:12px;line-height:1.6;color:${p.color}">${p.text}</div></div>`).join('');
+}
+
+function refreshWeather() {
+  showToast('🌩','Weather data refreshed — storm weakening across eastern parishes.','info');
+  const w=document.getElementById('w-wind'); const r=document.getElementById('w-rain');
+  if(w) w.textContent='136'; if(r) r.textContent='304';
+}
+
+/* ══════════════════════════════════════════════════════
+   MODALS
+══════════════════════════════════════════════════════ */
+function openZoneModal(zoneId) {
+  const p = PARISHES.find(x => x.id === zoneId);
+  if (!p) return;
+  const ch = PARISH_CHECKS[zoneId];
+  const now = Date.now();
+  const ageH = ((now - ch.lastChecked)/3600000).toFixed(1);
+  const colMap = {critical:'#ef4444',high:'#f59e0b',monitor:'#3b82f6',done:'#10b981'};
+  const chipCls = {critical:'p-critical',high:'p-high',monitor:'p-monitor',done:'p-med'};
+
+  document.getElementById('modalTitle').textContent = p.name + ' Parish';
+  document.getElementById('modalBody').innerHTML = `
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+      <div class="priority-chip ${chipCls[p.priority]}">${p.priority.toUpperCase()}</div>
+      <div class="chip">ETA: ${p.eta}</div>
+      <div class="chip">Last check: ${ageH}h ago</div>
+    </div>
+    <div style="font-size:12.5px;color:var(--muted);margin-bottom:14px;line-height:1.6">${p.sub}</div>
+    <div style="background:rgba(59,130,246,0.06);border:1px solid rgba(59,130,246,0.15);border-radius:12px;padding:13px;margin-bottom:14px">
+      <div style="font-family:'Syne',sans-serif;font-size:11.5px;font-weight:700;color:var(--accent2);margin-bottom:10px">🤖 AI Summary</div>
+      <div class="ai-row"><span class="ai-row-label">Fault Type</span><span class="ai-row-val">${p.faultType}</span></div>
+      <div class="ai-row"><span class="ai-row-label">AI Confidence</span><span class="ai-row-val" style="color:var(--accent2)">${p.confidence}%</span></div>
+      <div class="ai-row"><span class="ai-row-label">Food Savings</span><span class="ai-row-val" style="color:var(--warn)">${p.savings}</span></div>
+      <div class="ai-row"><span class="ai-row-label">Businesses</span><span class="ai-row-val">${p.businesses} at risk</span></div>
+      <div class="action-box" style="margin-top:10px">${p.action}</div>
+    </div>
+    ${p.priority !== 'done' ? `
+    <div style="display:flex;gap:8px">
+      <button class="btn-primary" style="font-size:12px;padding:11px" onclick="closeModalBtn();setTimeout(()=>{document.querySelectorAll('.nav-tab')[2].click();setTimeout(()=>{document.getElementById('zone-select').value='${zoneId}'},100)},100)">🤖 Full AI Scan</button>
+      <button class="btn-primary" style="font-size:12px;padding:11px;background:linear-gradient(135deg,#10b981,#059669)" onclick="closeModalBtn();manualCheckParish('${zoneId}')">✅ Mark Checked</button>
+    </div>` : `<div style="font-size:12.5px;color:var(--success)">✅ Fully restored — no action needed.</div>`}
+  `;
+  document.getElementById('modal').classList.add('open');
+}
+
+function manualCheckParish(id) {
+  PARISH_CHECKS[id].lastChecked = Date.now();
+  PARISH_CHECKS[id].status = 'ok';
+  const p = PARISHES.find(x => x.id === id);
+  CHECK_LOG.unshift({ time: new Date().toLocaleTimeString().slice(0,5), text:`✅ ${p.name} — manually marked checked`, color:'#10b981' });
+  renderParishCheckGrid();
+  renderCheckLog();
+  showToast('✅', `${p.name} marked as checked.`, 'success');
+}
+
+function openStatModal(type) {
+  const info = {
+    outages:  { title:'Outage Reports (487)', body:'<p style="color:var(--muted);font-size:12.5px;line-height:1.7">487 fault reports across all 14 parishes. Kingston leads with 28% of faults. Reports updated every 90 seconds via sensor telemetry and field crew confirmations. +18 new faults logged this hour.</p><br><div class="chip">14 parishes monitored</div>' },
+    risk:     { title:'Businesses At Risk (134)', body:'<p style="color:var(--muted);font-size:12.5px;line-height:1.7">134 food businesses across Jamaica are currently without power. Breakdown: 54 restaurants, 62 vendors, 18 bakeries. Estimated total spoilage risk: JMD $2.8M if power not restored within 4 hours.</p>' },
+    restored: { title:'Parishes Cleared (3)', body:'<p style="color:var(--muted);font-size:12.5px;line-height:1.7">3 parishes fully restored: St. Elizabeth (08:55), Portland (09:10), St. Thomas (09:30). 11 parishes still require active monitoring or repair. Average restoration time with PowerGuard AI: 2.6 hours.</p>' },
+  };
+  const i = info[type];
+  document.getElementById('modalTitle').textContent = i.title;
+  document.getElementById('modalBody').innerHTML = i.body;
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal(e) { if (e.target===document.getElementById('modal')) closeModalBtn(); }
+function closeModalBtn() { document.getElementById('modal').classList.remove('open'); }
+
+/* ══════════════════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════════════════ */
+function showToast(icon, message, type) {
+  const cols = {success:'var(--success)',warn:'var(--warn)',info:'var(--accent2)',error:'var(--danger)'};
+  const stack = document.getElementById('toastStack');
+  const t = document.createElement('div');
+  t.className='toast';
+  t.innerHTML=`<span style="font-size:16px">${icon}</span><span style="flex:1;color:${cols[type]||'var(--text)'}">${message}</span><button onclick="this.parentElement.remove()" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;padding:0 0 0 8px">×</button>`;
+  stack.prepend(t);
+  setTimeout(()=>{ t.classList.add('out'); setTimeout(()=>t.remove(),300); },4500);
+}
+
+function dismissAlert() {
+  const b=document.getElementById('alertBanner');
+  b.style.transition='all .3s'; b.style.opacity='0';
+  setTimeout(()=>b.remove(),350);
+  showToast('ℹ️','Alert dismissed. All 14 parishes still monitored.','info');
+}
+</script>
+</body>
+</html>
